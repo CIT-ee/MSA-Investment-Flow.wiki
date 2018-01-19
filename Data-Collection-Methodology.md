@@ -1,0 +1,10 @@
+## Funding rounds
+
+The funding rounds data was obtained from a daily CSV export provided by [Crunchbase](data.crunchbase.com/v3.1/docs/using-the-api). Currently, the data collected is dated from an export obtained on 24th December 2017. The CSV includes fields like *funding_round_uuid*, *funding_type*, *announced_on*, *closed_on*, *money_raised_usd* amongst others, details of which can be found [here](https://data.crunchbase.com/v3.1/docs/funding-round). 
+
+Since our investigation lies at the MSA geographic level, the fields in the funding rounds data constituting a full or partial address (i.e. MountainView, CA, USA) was leveraged to add MSA data in the form of *MSA_Name* and *MSA_Code* wherever possible. The [MSA-Location-Mapper](https://github.com/CIT-ee/MSA-Location-Mapper) submodule which is a wrapper over different geolocation APIs like [Bing Maps](https://www.bing.com/maps) and [CensusReporter](https://github.com/censusreporter/census-api) was used to make this possible. 
+
+Unfortunately, the break dollar amount break-up for the individual investments constituting each funding round is absent. Therefore, after filtering on the *announced_on* field to obtain a set of funding rounds within a particular time range, the *funding_round_uuid* is utilized to scrape the investments available at the `/funding-rounds/:uuid/:relationship_name` endpoint, details of which can be found (here)[https://data.crunchbase.com/v3.1/reference#funding_roundsuuidrelationship_name].
+
+## Investments
+The data available in the response from the `/funding-rounds/:uuid/:relationship_name` endpoint is used to build the investments dataset. The response includes properties about the investment itself like *money_invested_usd* and *is_lead_investor* flag. Additionally, it includes data from the `/organizations` endpoint with fields like *company_name*, *permalink*, *city* and *founded_on*  - each such object representing the ***investor*** and ***invested_in*** entity involved in the investment. A subset of these fields, as defined (here)[placeholder], along with the *funding_round_uuid identifier* is used to compose the investments dataset.
